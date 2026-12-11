@@ -2252,7 +2252,7 @@ function floodOn(dr){FV.on=true;FV.cx=cellOf(dr.x);FV.cz=cellOf(dr.z);FV.air=1;F
 function floodOff(){FV.on=false;FV.lv=0;if(fOv){fOv.style.transition='none';fOv.style.opacity=0}cam.fov=75;cam.updateProjectionMatrix();if(FV.vg)FV.vg.style.display='none';FV.hid=null;if(fAirEl)fAirEl.style.display='none'}
 function fDie(n){floodOff();const fk=Object.keys(FDEF).find(k=>FDEF[k].n==n);if(fk)idxFind(fk);P.by=n;hurt(999)}
 function fbCheck(){FV.cd-=1/60;for(const [dr,m] of FV.fbm)if(!doors.includes(dr)){scene.remove(m);FV.fbm.delete(dr)}
-  if(P.hid||P.sit||FV.cd>0||FV.fall)return;for(const dr of doors){if(dr.fb===undefined)dr.fb=vis.size>=15&&Math.random()<.05;if(!dr.fb)continue;
+  if(P.hid||P.sit||FV.cd>0||FV.fall)return;for(const dr of doors){if(dr.fb===undefined)dr.fb=vis.size>=15&&Math.random()<.12;if(!dr.fb)continue;
     if(!FV.fbm.has(dr)){const m=new THREE.Mesh(PL,FVM.fb);m.rotation.x=-Math.PI/2;m.position.set(dr.x,.015,dr.z);m.scale.set(1.2,1.2,1);scene.add(m);FV.fbm.set(dr,m)}
     if(!dr.closed&&Math.hypot(dr.x-P.pos.x,dr.z-P.pos.z)<.55){dr.fb=false;scene.remove(FV.fbm.get(dr));FV.fbm.delete(dr);fFallStart(dr);return}}}
 function fShift(){fGen();fBuild(true);FV.shk=.7;fFx('shift');FV.fl=FVD[Math.random()*4|0];FV.ents.forEach(e=>{fSnap(e.m.position);e.wd=-1;e.wc='';if(e.t=='pd')e.bo=4;if(e.t=='py')e.home=fHiNear()});FV.cls.forEach(c=>{fSnap(c.m.position);c.d=-1});
